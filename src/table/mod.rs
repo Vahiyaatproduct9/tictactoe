@@ -74,7 +74,6 @@ impl Table {
     pub fn check(&self, point_vec: &[Option<Player>]) -> Option<Player> {
         // assuming table is a square
         let winner = self.check_linear(point_vec);
-        println!("linear check: {:?}", winner);
         if winner.is_some() {
             return winner;
         }
@@ -160,7 +159,7 @@ impl Table {
         // check TR to BL
         let mut matches = Matches::NoMatch;
         for i in 0..length {
-            let index = length + (i * (length - 1));
+            let index = (i + 1) * (length - 1);
             if let Some(Some(point)) = point_vec.get(index) {
                 match matches {
                     Matches::NoMatch => {

@@ -12,26 +12,27 @@ fn main() {
     let mut current_player = Player::Cross; // first player
     loop {
         println!(
-            "{}'s turn. Enter index 0-8",
+            "{}'s turn. Enter index 1-{}",
             match current_player {
                 Player::Cross => "X",
                 Player::Zero => "O",
-            }
+            },
+            point_vec.len()
         );
         print!("> ");
         io::stdout().flush().unwrap();
         let mut input = String::new();
         io::stdin().read_line(&mut input).unwrap();
 
-        let index: usize = match input.trim().parse() {
-            Ok(n) => n,
+        let index: usize = match input.trim().parse::<usize>() {
+            Ok(n) => n - 1,
             Err(_) => {
                 println!("Invalid Input, enter a number!");
                 continue;
             }
         };
         if index >= point_vec.len() {
-            eprintln!("Out of Range! Enter number from 0-{}", point_vec.len() - 1);
+            eprintln!("Out of Range! Enter number from 1-{}", point_vec.len());
             continue;
         }
 
